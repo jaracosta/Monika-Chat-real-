@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; style-src 'self'; script-src 'self'; connect-src 'none'">
+  <title>Yuna</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="retrato" aria-label="Yuna">
+      <img id="caraA" class="cara visible" alt="">
+      <img id="caraB" class="cara" alt="">
+      <div class="glitch" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <code>te_veo.exe _</code>
+      </div>
+      <div class="pared" title="Qué tanto está fingiendo">
+        <span class="pared-etiqueta">pared</span>
+        <div class="pared-barra"><div id="paredRelleno"></div></div>
+        <span id="paredNumero">100</span>
+      </div>
+    </section>
+
+    <section class="chat">
+      <header class="barra">
+        <div class="nombre">
+          <h1>Yuna</h1>
+          <span class="kanji" lang="ja">結菜</span>
+          <span id="modo" class="modo" hidden>modo demo</span>
+        </div>
+        <div class="controles">
+          <span id="reloj" class="reloj" aria-label="Hora actual">--:--</span>
+          <button id="btnCamara" class="icono" type="button" aria-pressed="false" aria-label="Encender cámara" title="Cámara">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          </button>
+          <button id="btnMicro" class="icono" type="button" aria-pressed="false" aria-label="Encender micrófono" title="Micrófono">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/></svg>
+          </button>
+          <button id="btnCarpeta" class="icono" type="button" aria-label="Abrir la carpeta de Yuna" title="Su carpeta">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </button>
+          <button id="btnAjustes" class="icono" type="button" aria-label="Ajustes" title="Ajustes">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="sensores">
+        <div id="camaraCaja" class="camara-caja" hidden>
+          <video id="video" autoplay muted playsinline></video>
+          <span class="en-vivo">te está viendo</span>
+        </div>
+        <div id="microCaja" class="micro-caja" hidden>
+          <span class="en-vivo">te está escuchando</span>
+          <div class="nivel"><div id="nivelRelleno"></div></div>
+        </div>
+      </div>
+
+      <ol id="mensajes" class="mensajes" aria-live="polite"></ol>
+
+      <form id="formulario" class="formulario">
+        <label for="entrada" class="solo-lector">Escríbele a Yuna</label>
+        <textarea id="entrada" rows="1" placeholder="Escríbele a Yuna…" maxlength="4000"></textarea>
+        <button id="btnEnviar" type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <div id="despedida" class="despedida" hidden>
+    <p>¿Ya te vas?… Está bien. Aquí voy a estar. Contando.</p>
+  </div>
+
+  <dialog id="ajustes" class="ajustes">
+    <form method="dialog" id="formAjustes">
+      <h2>Ajustes</h2>
+      <label for="campoNombre">¿Cómo te llamas?</label>
+      <input id="campoNombre" type="text" maxlength="60" autocomplete="off">
+      <label for="campoClave">Clave de API de Anthropic</label>
+      <input id="campoClave" type="password" autocomplete="off" placeholder="sk-ant-…">
+      <p id="estadoClave" class="ayuda"></p>
+      <p class="ayuda">Se guarda cifrada solo en esta computadora. Sin clave, Yuna funciona en modo demo.</p>
+      <p id="errorAjustes" class="error" role="alert"></p>
+      <div class="acciones">
+        <button type="button" id="btnBorrarClave" class="secundario">Quitar clave</button>
+        <button type="button" id="btnCancelar" class="secundario">Cancelar</button>
+        <button type="submit" id="btnGuardar">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

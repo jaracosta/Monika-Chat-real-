@@ -1,0 +1,310 @@
+:root {
+  --fondo: #FBF3F5;
+  --tinta: #2A2235;
+  --tinta-suave: #5F5873;
+  --uniforme: #3B3048;
+  --sakura: #A8325A;
+  --sakura-claro: #FCE4EC;
+  --verde: #2F8F8A;
+  --borde: #E6D8DE;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  color: var(--tinta);
+  background: var(--uniforme);
+}
+
+.solo-lector {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+/* ---------- Retrato ---------- */
+
+.retrato {
+  position: relative;
+  flex: 0 0 44%;
+  max-width: 560px;
+  overflow: hidden;
+  background: var(--uniforme);
+}
+
+.cara {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0;
+  transition: opacity 0.9s ease, filter 0.9s ease;
+}
+.cara.visible { opacity: 1; }
+
+.retrato.aterradora .cara.visible { filter: saturate(1.2) contrast(1.08) hue-rotate(-12deg); }
+
+.glitch {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.retrato.grieta .glitch,
+.retrato.aterradora .glitch { opacity: 1; }
+
+.glitch span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  animation: temblor 2.4s infinite steps(1);
+}
+.glitch span:nth-child(1) { top: 22%; height: 6px; background: rgba(47, 143, 138, 0.55); }
+.glitch span:nth-child(2) { top: 38%; height: 3px; background: rgba(232, 90, 140, 0.7); animation-delay: 0.4s; }
+.glitch span:nth-child(3) { top: 52%; height: 10px; left: 30%; width: 70%; background: rgba(139, 111, 214, 0.4); animation-delay: 0.9s; }
+.glitch span:nth-child(4) { top: 68%; height: 2px; background: rgba(47, 143, 138, 0.6); animation-delay: 1.3s; }
+
+.glitch code {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #1B1426;
+  color: #BFF3EC;
+  font-size: 13px;
+  animation: cursor 1s infinite steps(1);
+}
+
+@keyframes temblor {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(12px); }
+  40% { transform: translateX(-8px); }
+  60% { transform: translateX(4px); }
+}
+@keyframes cursor {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.2; }
+}
+
+.pared {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(27, 20, 38, 0.72);
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+.pared-etiqueta { text-transform: uppercase; }
+.pared-barra { flex: 1; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
+#paredRelleno { height: 100%; width: 100%; background: #F4A7C0; transition: width 0.8s ease; }
+#paredNumero { min-width: 2.5em; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- Chat ---------- */
+
+.chat {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--fondo);
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.nombre { display: flex; align-items: baseline; gap: 10px; }
+.nombre h1 { margin: 0; font-size: 26px; font-weight: 800; }
+.kanji { color: var(--sakura); font-size: 16px; }
+.modo {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--sakura-claro);
+  color: var(--sakura);
+  font-weight: 600;
+}
+
+.controles { display: flex; align-items: center; gap: 6px; }
+.reloj { font-variant-numeric: tabular-nums; color: var(--tinta-suave); margin-right: 6px; font-size: 14px; }
+
+.icono {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--borde);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--uniforme);
+  cursor: pointer;
+}
+.icono svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icono:hover { border-color: var(--sakura); }
+.icono[aria-pressed="true"] { background: var(--uniforme); color: #fff; border-color: var(--uniforme); }
+.icono:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--sakura); outline-offset: 2px; }
+
+.sensores { display: flex; gap: 12px; padding: 0 20px; }
+.sensores:has(> :not([hidden])) { padding-top: 12px; }
+
+.camara-caja, .micro-caja {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--borde);
+}
+.camara-caja video { width: 160px; height: 120px; object-fit: cover; border-radius: 8px; background: #000; transform: scaleX(-1); }
+.micro-caja { justify-content: center; min-width: 180px; }
+.en-vivo { font-size: 12px; color: #B42318; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.en-vivo::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #D92D20; animation: cursor 1.2s infinite steps(1); }
+.nivel { height: 6px; border-radius: 999px; background: var(--borde); overflow: hidden; }
+#nivelRelleno { height: 100%; width: 0; background: var(--verde); transition: width 0.15s; }
+
+.mensajes {
+  flex: 1;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.msg {
+  max-width: 78%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  line-height: 1.5;
+  font-size: 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.msg.yuna { align-self: flex-start; background: #fff; border: 1px solid var(--borde); border-bottom-left-radius: 4px; }
+.msg.tu { align-self: flex-end; background: var(--uniforme); color: #fff; border-bottom-right-radius: 4px; }
+.msg.sistema { align-self: center; background: transparent; color: var(--tinta-suave); font-size: 13px; text-align: center; }
+.msg.sistema button { margin-left: 6px; }
+.msg.error { align-self: center; background: #FEE4E2; color: #912018; font-size: 14px; }
+.msg.escribiendo { color: var(--tinta-suave); font-style: italic; }
+
+.formulario {
+  display: flex;
+  gap: 10px;
+  padding: 14px 20px 18px;
+  border-top: 1px solid var(--borde);
+}
+.formulario textarea {
+  flex: 1;
+  resize: none;
+  min-height: 44px;
+  max-height: 140px;
+  padding: 11px 14px;
+  border: 2px solid var(--borde);
+  border-radius: 14px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--tinta);
+  background: #fff;
+}
+
+button {
+  font: inherit;
+}
+#btnEnviar, #btnGuardar {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--sakura);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+#btnEnviar:disabled { opacity: 0.5; cursor: wait; }
+
+.secundario, .msg.sistema button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--borde);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--uniforme);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- Despedida ---------- */
+
+.despedida {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(27, 20, 38, 0.55);
+}
+.despedida p {
+  margin: 0 24px;
+  max-width: 520px;
+  padding: 20px 26px;
+  border-radius: 18px;
+  background: var(--fondo);
+  font-size: 18px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ---------- Ajustes ---------- */
+
+.ajustes {
+  width: min(460px, 92vw);
+  border: 0;
+  border-radius: 18px;
+  padding: 24px;
+  color: var(--tinta);
+}
+.ajustes::backdrop { background: rgba(27, 20, 38, 0.6); }
+.ajustes form { display: flex; flex-direction: column; gap: 8px; }
+.ajustes h2 { margin: 0 0 8px; }
+.ajustes label { font-weight: 600; font-size: 14px; margin-top: 8px; }
+.ajustes input {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--borde);
+  border-radius: 12px;
+  font: inherit;
+}
+.ayuda { margin: 0; font-size: 13px; color: var(--tinta-suave); }
+.error { margin: 0; font-size: 13px; color: #912018; min-height: 1em; }
+.acciones { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+@media (max-width: 980px) {
+  .retrato { flex-basis: 38%; }
+}

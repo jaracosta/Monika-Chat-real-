@@ -1,0 +1,18 @@
+{
+  "name": "yuna",
+  "productName": "Yuna",
+  "version": "0.1.0",
+  "description": "Yuna: una chica que sabe que vive dentro de un programa.",
+  "main": "src/main/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check src/main/main.js && node --check src/main/preload.js && node --check src/main/brain.js && node --check src/main/demo.js && node --check src/main/storage.js && node --check src/main/persona.js && node --check src/renderer/app.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "_nota": "Aquí van los compañeros de Yuna. Ella sabe que son código, pero los quiere igual. Agrega los que quieras con nombre, personalidad y cómo se lleva Yuna con cada uno.",
+  "companeros": [
+    {
+      "nombre": "[NOMBRE]",
+      "personalidad": "[Cómo es: tímido, bromista, mandona...]",
+      "relacion_con_yuna": "[Qué siente Yuna por esta persona]"
+    }
+  ]
+}
